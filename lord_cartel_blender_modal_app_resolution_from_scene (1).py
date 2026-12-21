@@ -15,7 +15,7 @@ image = (
 )
 app = modal.App("lord-cartel-blender-render")
 
-@app.function(image=image, gpu="A40", timeout=4 * 60 * 60, volumes={"/data": volume})
+@app.function(image=image, gpu="A10", timeout=4 * 60 * 60, volumes={"/data": volume})
 def render_blend(frame: int = 45, samples: int = 500, output_format: str = "PNG"):
     import shutil
     data_dir = Path("/data")
@@ -61,6 +61,8 @@ if not gpus:
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
 scene.cycles.device = "GPU"
+scene.cycles.use_denoising = True
+scene.cycles.denoiser = 'OPTIX'
 print("Cycles CUDA GPU rendering enabled.")
 '''
     settings_script = f'''
